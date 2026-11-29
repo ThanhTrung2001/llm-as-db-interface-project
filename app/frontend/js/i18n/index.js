@@ -41,8 +41,10 @@ function translateText(node) {
   const out = t(key);
   if (out !== key) node.nodeValue = raw.replace(key, out);
 }
+// Thuộc tính (placeholder, title...) của ô nhập vẫn dịch; chỉ bỏ qua vùng code/SQL
+const SKIP_ATTR = 'script,style,code,pre,[data-no-i18n],[contenteditable]';
 function translateAttrs(el) {
-  if (el.closest(SKIP)) return;
+  if (el.closest(SKIP_ATTR)) return;
   for (const a of ATTRS) {
     const v = el.getAttribute(a);
     if (v) { const out = t(v); if (out !== v) el.setAttribute(a, out); }
